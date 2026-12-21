@@ -3,6 +3,7 @@ import { FileFieldsInterceptor, FileInterceptor } from '@nestjs/platform-express
 import { ApiCookieAuth, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { CsrfGuard, PermissionGuard, RequirePermission, SessionGuard } from '../auth/auth.guard.js';
+import { CatalogWriteGuard } from './catalog-write.guard.js';
 import { CatalogService, catalogId, catalogKind, type CatalogKind } from './catalog.service.js';
 import { CatalogMedia, safeReference } from './catalog-media.js';
 import type { CatalogFiles, CatalogUpload } from './image-validation.js';
@@ -36,15 +37,15 @@ export class CatalogController {
   commitCsv(@UploadedFile() file:CatalogUpload|undefined) {return this.catalog.commitCsv(file);}
   @Get(':kind') @RequirePermission('catalog.read')
   list(@Param('kind') k:string){return this.catalog.list(kind(k));}
-  @Post(':kind') @UseGuards(CsrfGuard) @RequirePermission('catalog.create') @UseInterceptors(uploads)
+  @Post(':kind') @UseGuards(CatalogWriteGuard, CsrfGuard) @RequirePermission('catalog.read') @UseInterceptors(uploads)
   create(@Param('kind') k:string,@Body() b:Record<string,unknown>,@UploadedFiles() f:CatalogFiles|undefined){
     return this.catalog.save(kind(k),payload(b),f??{});
   }
-  @Put(':kind/:id') @UseGuards(CsrfGuard) @RequirePermission('catalog.update') @UseInterceptors(uploads)
+  @Put(':kind/:id') @UseGuards(CatalogWriteGuard, CsrfGuard) @RequirePermission('catalog.read') @UseInterceptors(uploads)
   update(@Param('kind') k:string,@Param('id') id:string,@Body() b:Record<string,unknown>,@UploadedFiles() f:CatalogFiles|undefined){
     return this.catalog.save(kind(k),payload(b),f??{},catalogId(id));
   }
-  @Delete(':kind/:id') @UseGuards(CsrfGuard) @RequirePermission('catalog.delete')
+  @Delete(':kind/:id') @UseGuards(CatalogWriteGuard, CsrfGuard) @RequirePermission('catalog.read')
   remove(@Param('kind') k:string,@Param('id') id:string){return this.catalog.remove(kind(k),catalogId(id));}
 }
 @ApiTags('Horarios') @ApiCookieAuth()
