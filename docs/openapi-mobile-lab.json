@@ -1,0 +1,2292 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CHASQUI móvil laboratorio",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:6284"
+    }
+  ],
+  "paths": {
+    "/api/mobile/v1/{kind}/login": {
+      "post": {
+        "summary": "Iniciar sesión móvil",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    },
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "profile_id": {
+                      "type": "integer"
+                    },
+                    "kind": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mobile": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "mobile",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/{kind}/session": {
+      "get": {
+        "summary": "Consultar sesión",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "profile_id": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/{kind}/logout": {
+      "post": {
+        "summary": "Revocar sesión",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "revoked": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/{kind}/password": {
+      "post": {
+        "summary": "Cambiar contraseña y revocar sesiones",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "changed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "current_password": {
+                    "type": "string"
+                  },
+                  "new_password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "current_password",
+                  "new_password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/{kind}/profile": {
+      "get": {
+        "summary": "Consultar perfil propio",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/{kind}/notifications": {
+      "get": {
+        "summary": "Notificaciones visibles",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/{kind}/orders": {
+      "get": {
+        "summary": "Pedidos propios o asignados",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/{kind}/orders/{id}": {
+      "get": {
+        "summary": "Detalle de pedido autorizado",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/client/notifications/{id}/read": {
+      "post": {
+        "summary": "Marcar notificación leída",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/client/addresses": {
+      "get": {
+        "summary": "Direcciones del cliente",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Crear dirección propia",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city_id": {
+                    "type": "integer"
+                  },
+                  "hno": {
+                    "type": "string"
+                  },
+                  "society": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "area": {
+                    "type": "string"
+                  },
+                  "landmark": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "pincode": {
+                    "type": "integer"
+                  },
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/catalog/categories": {
+      "get": {
+        "summary": "Categorías y subcategorías",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/catalog/products": {
+      "get": {
+        "summary": "Productos y variantes",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "subcategory_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ally_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/coverage/areas": {
+      "get": {
+        "summary": "Áreas activas por ciudad",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/client/register": {
+      "post": {
+        "summary": "Solicitar registro con OTP local",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "challenge_id": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "mobile": {
+                    "type": "string"
+                  },
+                  "ccode": {
+                    "type": "string"
+                  },
+                  "imei": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "identification_document_id": {
+                    "type": "integer"
+                  },
+                  "identification_number": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email",
+                  "mobile",
+                  "ccode",
+                  "imei",
+                  "password",
+                  "identification_document_id",
+                  "identification_number"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/client/register/verify": {
+      "post": {
+        "summary": "Confirmar registro",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "challenge_id": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "challenge_id",
+                  "code"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/{kind}/recovery/request": {
+      "post": {
+        "summary": "Solicitar recuperación",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "challenge_id": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "identifier"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/{kind}/recovery/confirm": {
+      "post": {
+        "summary": "Confirmar recuperación y revocar sesiones",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "changed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "challenge_id": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "new_password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "challenge_id",
+                  "code",
+                  "new_password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/client/addresses/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "patch": {
+        "summary": "Editar dirección propia",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city_id": {
+                    "type": "integer"
+                  },
+                  "hno": {
+                    "type": "string"
+                  },
+                  "society": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "area": {
+                    "type": "string"
+                  },
+                  "landmark": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "pincode": {
+                    "type": "integer"
+                  },
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city_id"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar dirección propia",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/identification-documents": {
+      "get": {
+        "summary": "Documentos habilitados",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/client/orders/quote": {
+      "post": {
+        "summary": "Cotizar pedido con tarifa del servidor",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado, inventario o idempotencia"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "address_id": {
+                    "type": "integer"
+                  },
+                  "payment_id": {
+                    "type": "integer"
+                  },
+                  "area_id": {
+                    "type": "integer"
+                  },
+                  "coupon_id": {
+                    "type": "integer"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "timing": {
+                    "type": "string",
+                    "enum": [
+                      "on_delivery"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "productId": {
+                          "type": "integer"
+                        },
+                        "variant": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "variant",
+                        "quantity"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "address_id",
+                  "payment_id",
+                  "date",
+                  "time",
+                  "timing",
+                  "lines"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/client/orders": {
+      "post": {
+        "summary": "Crear pedido idempotente",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado, inventario o idempotencia"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "address_id": {
+                    "type": "integer"
+                  },
+                  "payment_id": {
+                    "type": "integer"
+                  },
+                  "area_id": {
+                    "type": "integer"
+                  },
+                  "coupon_id": {
+                    "type": "integer"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "timing": {
+                    "type": "string",
+                    "enum": [
+                      "on_delivery"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "productId": {
+                          "type": "integer"
+                        },
+                        "variant": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "variant",
+                        "quantity"
+                      ]
+                    }
+                  },
+                  "expected_total": {
+                    "type": "number"
+                  },
+                  "idempotency_key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "address_id",
+                  "payment_id",
+                  "date",
+                  "time",
+                  "timing",
+                  "lines",
+                  "expected_total",
+                  "idempotency_key"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/rider/orders/{id}/respond": {
+      "post": {
+        "summary": "Aceptar o rechazar asignación",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado, inventario o idempotencia"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "reject"
+                    ]
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/rider/orders/{id}/complete": {
+      "post": {
+        "summary": "Confirmar entrega y cobro en laboratorio",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado o importes"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "signature": {
+                    "type": "string"
+                  },
+                  "payment_method_id": {
+                    "type": "integer"
+                  },
+                  "received_amount": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "signature"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/rider/orders/{id}/cancel": {
+      "post": {
+        "summary": "Cancelar pedido asignado",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado o importes"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "comment": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "comment"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/{kind}/orders/{id}/timeline": {
+      "get": {
+        "summary": "Historial autorizado",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/client/wallet": {
+      "get": {
+        "summary": "Saldo de billetera del cliente",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/rider/cash": {
+      "get": {
+        "summary": "Caja propia y movimientos",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/rider/cash/open": {
+      "post": {
+        "summary": "Abrir caja propia",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado o importes"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "opening_float": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/rider/cash/close": {
+      "post": {
+        "summary": "Cerrar caja y enviar a aprobación",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado o importes"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "counted_cash": {
+                    "type": "number"
+                  },
+                  "note": {
+                    "type": "string"
+                  },
+                  "counts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "count"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "counted_cash"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/rider/cash/transactions/{id}/handover": {
+      "post": {
+        "summary": "Registrar entrega de efectivo",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado o importes"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "held",
+                      "delivered"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/rider/ledger": {
+      "get": {
+        "summary": "Saldo y movimientos propios del repartidor",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/rider/earnings": {
+      "get": {
+        "summary": "Ganancias del turno y pedidos completados",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/rider/recharges": {
+      "post": {
+        "summary": "Solicitar recarga pendiente de validación",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          },
+          "409": {
+            "description": "Conflicto de estado o importes"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "number"
+                  },
+                  "idempotency_key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "amount",
+                  "idempotency_key"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/rider/cash/report": {
+      "get": {
+        "summary": "Reporte de caja y comisiones propias",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/{kind}/order-issues": {
+      "get": {
+        "summary": "Motivos de incidencia habilitados",
+        "responses": {
+          "200": {
+            "description": "Respuesta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión o credenciales inválidas"
+          },
+          "429": {
+            "description": "Límite de intentos"
+          },
+          "503": {
+            "description": "Laboratorio deshabilitado"
+          }
+        },
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "client",
+                "rider"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "mobileBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

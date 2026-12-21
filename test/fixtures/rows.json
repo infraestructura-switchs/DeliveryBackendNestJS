@@ -1,0 +1,6 @@
+[
+  {"id":1,"rate_city_id":1,"city_id":1,"city_name":"Ciudad A","base_value":"12345.67","additional":"1.250000","start_date":"2025-01-01","end_date":"2025-12-31","status":"Activo"},
+  {"id":2,"rate_city_id":2,"city_id":2,"city_name":"Ciudad B","base_value":"0.00","additional":null,"start_date":null,"end_date":null,"status":"Inactivo"},
+  {"id":3,"rate_city_id":3,"city_id":3,"city_name":"Ciudad C","base_value":"999.99","additional":"0.000000","start_date":"2025-02-01","end_date":"2025-03-01","status":"Activo"},
+  {"id":4,"rate_city_id":4,"city_id":null,"city_name":null,"base_value":null,"additional":null,"start_date":null,"end_date":null,"status":null}
+]

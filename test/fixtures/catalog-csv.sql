@@ -1,0 +1,14 @@
+CREATE TABLE category(id INT PRIMARY KEY,catname VARCHAR(100));
+CREATE TABLE subcategory(id INT PRIMARY KEY,cat_id INT,name VARCHAR(100));
+CREATE TABLE ally(id INT PRIMARY KEY,name_ VARCHAR(100),status VARCHAR(20));
+CREATE TABLE product(id INT AUTO_INCREMENT PRIMARY KEY,pname VARCHAR(100) CHECK(pname<>'Rechazado'),pimg VARCHAR(255),prel TEXT,sname VARCHAR(100),allyid INT,cid INT,sid INT,psdesc TEXT,pgms TEXT,pprice TEXT,date DATE,status INT,stock INT,discount INT,popular INT);
+CREATE TABLE product_variant(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT,label VARCHAR(100),price DECIMAL(12,2),qty_on_hand INT NULL,sort_order INT,status INT);
+CREATE TABLE product_image(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT,path VARCHAR(255),is_primary INT,sort_order INT);
+CREATE TABLE product_discount(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT,variant_id INT NULL,percent DECIMAL(5,2),starts_on DATE,ends_on DATE NULL,status INT);
+INSERT INTO category VALUES(1,'Categoría de prueba');
+INSERT INTO subcategory VALUES(2,1,'Subcategoría de prueba');
+INSERT INTO ally VALUES(3,'Aliado de prueba','Activo');
+CREATE TABLE identification_documents(id INT PRIMARY KEY,is_enabled INT);
+CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(255),email VARCHAR(255),phone_number VARCHAR(30),phone_code VARCHAR(8),password VARCHAR(255),rol_id INT,status INT,locale VARCHAR(10),identification_document_id INT,identification_number VARCHAR(64),created_at DATETIME,updated_at DATETIME);
+CREATE TABLE client(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT,name VARCHAR(255),imei VARCHAR(100),email VARCHAR(120),mobile VARCHAR(20),rdate DATETIME,password VARCHAR(255),ccode VARCHAR(8),status INT,wallet DECIMAL(12,2),identification_document_id INT,identification_number VARCHAR(64));
+INSERT INTO identification_documents VALUES(1,1);

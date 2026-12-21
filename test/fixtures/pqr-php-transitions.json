@@ -1,0 +1,1946 @@
+[
+  {
+    "status": "abierta",
+    "action": "take",
+    "rider": false,
+    "text": false,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "abierta",
+    "action": "take",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "abierta",
+    "action": "take",
+    "rider": true,
+    "text": false,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "abierta",
+    "action": "take",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "abierta",
+    "action": "note",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "note",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "abierta",
+    "error": ""
+  },
+  {
+    "status": "abierta",
+    "action": "note",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "note",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "abierta",
+    "error": ""
+  },
+  {
+    "status": "abierta",
+    "action": "reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_customer",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_customer",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_customer",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_customer",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_rider",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_rider",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_no_rider"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_rider",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "ask_rider",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "resolve",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "resolve",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "resolve",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "resolve",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "close",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "close",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "close",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "close",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "customer_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "customer_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "customer_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "customer_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "rider_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "rider_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "abierta",
+    "action": "rider_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "abierta",
+    "action": "rider_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "take",
+    "rider": false,
+    "text": false,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "take",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "take",
+    "rider": true,
+    "text": false,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "take",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "note",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "note",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "note",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "note",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "reply",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "reply",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_customer",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_customer",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_customer",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_customer",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_rider",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_rider",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_no_rider"
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_rider",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "ask_rider",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_repartidor",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "resolve",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "resolve",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "resolve",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "resolve",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "en_atencion",
+    "action": "close",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "close",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "close",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "close",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "customer_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "customer_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "customer_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "customer_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "rider_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "rider_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "en_atencion",
+    "action": "rider_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "en_atencion",
+    "action": "rider_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "take",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "take",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "take",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "take",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "note",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "note",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "note",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "note",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "reply",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "reply",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_customer",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_customer",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_customer",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_customer",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_rider",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_rider",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_no_rider"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_rider",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "ask_rider",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_repartidor",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "resolve",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "resolve",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "resolve",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "resolve",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "close",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "close",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "close",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "close",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "customer_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "customer_reply",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "customer_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "customer_reply",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "espera_cliente",
+    "action": "rider_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "rider_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "rider_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_cliente",
+    "action": "rider_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "take",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "take",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "take",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "take",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "note",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "note",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "espera_repartidor",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "note",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "note",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_repartidor",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "reply",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "reply",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_customer",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_customer",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_customer",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_customer",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_cliente",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_rider",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_rider",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_no_rider"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_rider",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "ask_rider",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "espera_repartidor",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "resolve",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "resolve",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "resolve",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "resolve",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "close",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "close",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "close",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "close",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "customer_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "customer_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "customer_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "customer_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "rider_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "rider_reply",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "rider_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "espera_repartidor",
+    "action": "rider_reply",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "en_atencion",
+    "error": ""
+  },
+  {
+    "status": "resuelta",
+    "action": "take",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "take",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "take",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "take",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "note",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "note",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "resuelta",
+    "action": "note",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "note",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "resuelta",
+    "error": ""
+  },
+  {
+    "status": "resuelta",
+    "action": "reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_customer",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_customer",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_customer",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_customer",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_rider",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_rider",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_no_rider"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_rider",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "ask_rider",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "resolve",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "resolve",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "resolve",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "resolve",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "close",
+    "rider": false,
+    "text": false,
+    "ok": true,
+    "next": "cerrada",
+    "error": ""
+  },
+  {
+    "status": "resuelta",
+    "action": "close",
+    "rider": false,
+    "text": true,
+    "ok": true,
+    "next": "cerrada",
+    "error": ""
+  },
+  {
+    "status": "resuelta",
+    "action": "close",
+    "rider": true,
+    "text": false,
+    "ok": true,
+    "next": "cerrada",
+    "error": ""
+  },
+  {
+    "status": "resuelta",
+    "action": "close",
+    "rider": true,
+    "text": true,
+    "ok": true,
+    "next": "cerrada",
+    "error": ""
+  },
+  {
+    "status": "resuelta",
+    "action": "customer_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "customer_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "customer_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "customer_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "rider_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "rider_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "resuelta",
+    "action": "rider_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_body_required"
+  },
+  {
+    "status": "resuelta",
+    "action": "rider_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "take",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "take",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "take",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "take",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "note",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "note",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "note",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "note",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_customer",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_customer",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_customer",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_customer",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_rider",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_rider",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_rider",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "ask_rider",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "resolve",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "resolve",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "resolve",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "resolve",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "close",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "close",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "close",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "close",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "customer_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "customer_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "customer_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "customer_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "rider_reply",
+    "rider": false,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "rider_reply",
+    "rider": false,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "rider_reply",
+    "rider": true,
+    "text": false,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  },
+  {
+    "status": "cerrada",
+    "action": "rider_reply",
+    "rider": true,
+    "text": true,
+    "ok": false,
+    "next": "",
+    "error": "pqr_action_failed"
+  }
+]

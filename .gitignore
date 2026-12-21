@@ -1,0 +1,34 @@
+node_modules/
+dist/
+dist-test/
+/coverage/
+.private/
+.env
+.env.*
+!.env.example
+.local-image/
+*.log
+
+.tmp-*-review/
+
+# Local configuration and generated outputs
+.env
+.env.*
+!.env.example
+.secrets/
+node_modules/
+dist/
+dist-test/
+.vite-cache/
+playwright-report/
+test-results/
+
+__pycache__/
+*.pyc
+
+# Database backups and private keys
+*.dump
+*.bak
+*.sql.gz
+*.pem
+*.key
