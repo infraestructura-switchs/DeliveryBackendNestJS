@@ -6,10 +6,19 @@ export type RateInput = {
   baseValue: string; additional: string | null; startDate: string; endDate: string;
   cityId: string; status: 'Activo' | 'Inactivo';
 };
-function decimal(value: unknown): string {
-  if (typeof value !== 'string' || value.length > 80 ||
-    !/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value))
-    throw new BadRequestException('Importe inválido');
+// Validate the exact decimal digits without converting monetary values to floats.
+function decimal(value: unknown, integerDigits: number, scale: number): string {
+  const invalid = () => new BadRequestException('Importe fuera de rango o precisi�n');
+  if (typeof value !== 'string' || value.length > 80) throw invalid();
+  const match = /^(\d*)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(value);
+  if (!match || !(match[1] || match[2])) throw invalid();
+  const whole = match[1] ?? '';
+  const digits = whole + (match[2] ?? '');
+  const first = digits.search(/[1-9]/);
+  if (first === -1) return '0';
+  const point = whole.length + Number(match[3] ?? 0);
+  const last = digits.replace(/0+$/, '').length;
+  if (point - first > integerDigits || last - point > scale) throw invalid();
   return value;
 }
 function date(value: unknown): string {
@@ -31,9 +40,12 @@ export function validateRate(body: unknown): RateInput {
   const keys = ['baseValue', 'additional', 'startDate', 'endDate', 'cityId', 'status'];
   if (Object.keys(b).some(k => !keys.includes(k))) throw new BadRequestException('Campo desconocido');
   if (b.status !== 'Activo' && b.status !== 'Inactivo') throw new BadRequestException('Estado inválido');
-  return { baseValue: decimal(b.baseValue),
-    additional: b.additional == null || b.additional === '' ? '0' : decimal(b.additional),
-    startDate: date(b.startDate), endDate: date(b.endDate), cityId: rateId(b.cityId), status: b.status };
+  const startDate = date(b.startDate);
+  const endDate = date(b.endDate);
+  if (endDate < startDate) throw new BadRequestException('La vigencia finaliza antes del inicio');
+  return { baseValue: decimal(b.baseValue, 8, 2),
+    additional: b.additional == null || b.additional === '' ? '0' : decimal(b.additional, 14, 6),
+    startDate, endDate, cityId: rateId(b.cityId), status: b.status };
 }
 @Injectable()
 export class CityRateService {

@@ -13,6 +13,9 @@ export type CsvProduct = {line:number;name:string;image:string;related:string;se
   category:number;subcategory:number;description:string;labels:string[];prices:string[];stock:number;status:number;discount:number;popular:number};
 
 const key = (v: unknown) => String(v ?? '').trim()
+// Historical spreadsheets can zero-pad integer IDs. Match the numeric SQL
+// identity without accepting a sign, exponent, fraction or missing field.
+const referenceId = (v: unknown) => /^\d+$/.test(key(v)) ? key(v).replace(/^0+(?=\d)/, '') : ''
 const localImage = (v: string) => !v || (
   !v.includes('..') && !v.includes('\\') && !v.startsWith('/') &&
   /^[a-zA-Z0-9_-][a-zA-Z0-9_. /-]*\.(?:png|jpe?g|gif)$/i.test(v)
@@ -42,7 +45,7 @@ export function prepareCatalogCsv(buffer: Buffer, options: Options, existing: Op
     if (!seller) errors.push('Falta el nombre del vendedor')
     else if (!matches) errors.push('No se encontró un aliado activo con ese nombre')
     else if (matches>1) errors.push('El nombre coincide con varios aliados activos')
-    const category=key(r[4]), subcategory=key(r[5])
+    const category=referenceId(r[4]), subcategory=referenceId(r[5])
     if (!/^\d+$/.test(category) || !options.categories.some(c=>key(c.id)===category))
       errors.push('Categoría inexistente')
     if (!/^\d+$/.test(subcategory) || !options.subcategories.some(s=>key(s.id)===subcategory && key(s.cat_id)===category))

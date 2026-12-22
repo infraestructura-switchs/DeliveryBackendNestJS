@@ -14,6 +14,27 @@ test('CSV resuelve relaciones únicas y conserva precios sin inventar existencia
   assert.deepEqual(plan.products[0]?.prices,['10.25','20']);
   assert.deepEqual(plan.products[0]?.labels,['Unidad','Caja']);
 });
+test('CSV histórico conserva referencias numéricas con ceros iniciales, comillas y BOM',()=>{
+  const input=[...row];
+  input[4]='0001';
+  input[5]='002';
+  input[6]='Descripción, con "comillas"\ny otra línea';
+  const plan=prepareCatalogCsv(Buffer.concat([Buffer.from('\uFEFF'),csv([input])]),options,[]);
+  assert.equal(plan.blocked,false);
+  assert.equal(plan.products[0]?.category,1);
+  assert.equal(plan.products[0]?.subcategory,2);
+  assert.equal(plan.products[0]?.description,input[6]);
+});
+test('CSV rechaza filas vacías delimitadas y formatos incompatibles antes de guardar',()=>{
+  const data=csv([row]);
+  for(const suffix of ['\r\n,,,,,,,,,,,,\r\n','\r\n""\r\n']){
+    assert.equal(prepareCatalogCsv(Buffer.concat([data,Buffer.from(suffix)]),options,[]).blocked,true);
+  }
+  assert.equal(prepareCatalogCsv(Buffer.concat([data,Buffer.from('\r\n\r\n')]),options,[]).blocked,false);
+  assert.throws(()=>prepareCatalogCsv(Buffer.from(CSV_HEADERS.join(';')+'\n'),options,[]));
+  assert.throws(()=>prepareCatalogCsv(Buffer.concat([data,Buffer.from([0xff])]),options,[]));
+  assert.throws(()=>prepareCatalogCsv(Buffer.from(['incorrect',...CSV_HEADERS.slice(1)].join(',')),options,[]));
+});
 test('CSV rechaza nombres ambiguos, ausentes, duplicados y relaciones inválidas',()=>{
   assert.equal(prepareCatalogCsv(csv([row]),{...options,allies:[...options.allies,{id:4,name:row[3]}]},[]).blocked,true);
   assert.equal(prepareCatalogCsv(csv([row]),{...options,allies:[]},[]).blocked,true);

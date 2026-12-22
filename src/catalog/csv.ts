@@ -19,7 +19,10 @@ export function parseCsv(buffer:Buffer):string[][] {
     else if(ch===',') {row.push(field);field='';afterQuote=false;}
     else if(ch==='\n'||ch==='\r') {
       if(ch==='\r'&&text[i+1]==='\n')i++;
-      row.push(field);if(row.some(Boolean))rows.push(row);row=[];field='';afterQuote=false;
+      // Ignore physical blank lines. Keep delimiter-only records so the
+      // preview can reject the invalid row before committing any products.
+      if(row.length || field || afterQuote) { row.push(field); rows.push(row); }
+      row=[];field='';afterQuote=false;
     } else {
       if(afterQuote||ch==='"')throw new BadRequestException('CSV inválido');
       field+=ch;
@@ -28,5 +31,6 @@ export function parseCsv(buffer:Buffer):string[][] {
   }
   if(quoted)throw new BadRequestException('CSV inválido');
   if(field||row.length||afterQuote) {row.push(field);rows.push(row);}
+  if(rows.length>10000)throw new BadRequestException('CSV inválido');
   return rows;
 }
