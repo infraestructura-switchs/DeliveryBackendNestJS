@@ -141,6 +141,17 @@ export class CatalogService {
       const newRelated:string[]=[];
       for(const file of relatedFiles) {const ref=await this.media.save(file,'product',false);created.push(ref);newRelated.push(ref);}
       await this.writer.transaction(async c=>{
+        // Serialize taxonomy changes with deletion of their parent records.
+        if(kind==='subcategories'||kind==='products') {
+          const categoryId=kind==='subcategories'?b.cat_id:b.cid;
+          const categories=await c.execute('SELECT id FROM category WHERE id=? FOR UPDATE',[categoryId]) as Row[];
+          if(!categories.length)throw new ConflictException('La categoría no existe');
+          if(kind==='products') {
+            const subcategories=await c.execute('SELECT id,cat_id FROM subcategory WHERE id=? FOR UPDATE',[b.sid]) as Row[];
+            if(!subcategories.length||Number(subcategories[0]!.cat_id)!==Number(categoryId))
+              throw new ConflictException('La subcategoría no pertenece a la categoría');
+          }
+        }
         let current:Row={};
         if(id) {
           const rows=await c.execute(SQL[kind].lock,[id]) as Row[];
@@ -177,10 +188,21 @@ export class CatalogService {
         const rows=await c.execute(SQL[kind].lock,[id]) as Row[];
         if(!rows.length)throw new NotFoundException('Registro no encontrado');
         if(kind==='products') {
-          await c.execute('DELETE FROM product_stock_move WHERE variant_id IN (SELECT id FROM product_variant WHERE product_id=?)',[id]);
+          const history=await c.execute('SELECT id FROM product_stock_move WHERE product_id=? OR variant_id IN (SELECT id FROM product_variant WHERE product_id=?) LIMIT 1',[id,id]) as Row[];
+          const orders=await c.execute('SELECT product_id FROM order_products WHERE product_id=? LIMIT 1',[id]) as Row[];
+          if(history.length||orders.length)throw new ConflictException('El producto tiene historial y no se puede eliminar');
           await c.execute('DELETE FROM product_variant WHERE product_id=?',[id]);
           await c.execute('DELETE FROM product_image WHERE product_id=?',[id]);
           await c.execute('DELETE FROM product_discount WHERE product_id=?',[id]);
+        }
+        if(kind==='categories') {
+          const children=await c.execute('SELECT id FROM subcategory WHERE cat_id=? LIMIT 1',[id]) as Row[];
+          const products=await c.execute('SELECT id FROM product WHERE cid=? LIMIT 1',[id]) as Row[];
+          if(children.length||products.length)throw new ConflictException('La categoría tiene registros asociados');
+        }
+        if(kind==='subcategories') {
+          const products=await c.execute('SELECT id FROM product WHERE sid=? LIMIT 1',[id]) as Row[];
+          if(products.length)throw new ConflictException('La subcategoría tiene productos asociados');
         }
         await c.execute(SQL[kind].remove,[id]);
       });
@@ -268,7 +290,11 @@ async function syncCatalogDetails(c:PoolConnection,id:number,variantJson:string,
     const before=previous?.qty_on_hand==null?null:Number(previous.qty_on_hand);
     if(v.qty!==null && before!==v.qty)await c.execute('INSERT INTO product_stock_move(variant_id,product_id,order_id,qty_delta,reason,note) VALUES(?,?,NULL,?,?,?)',[vid,id,v.qty-(before??0),before===null?'initial':'adjust','admin']);
   }
-  for(const vid of old.keys())if(!kept.has(vid))await c.execute('DELETE FROM product_variant WHERE id=? AND product_id=?',[vid,id]);
+  for(const vid of old.keys())if(!kept.has(vid)) {
+    const history=await c.execute('SELECT id FROM product_stock_move WHERE variant_id=? LIMIT 1',[vid]) as Row[];
+    if(history.length)throw new ConflictException('La presentación tiene movimientos de inventario');
+    await c.execute('DELETE FROM product_variant WHERE id=? AND product_id=?',[vid,id]);
+  }
   const ds=await c.execute('SELECT id FROM product_discount WHERE product_id=? AND variant_id IS NULL FOR UPDATE',[id]) as Row[];
   const known=new Set(ds.map(d=>Number(d.id))),keep=new Set<number>();
   for(const d of discounts) {
