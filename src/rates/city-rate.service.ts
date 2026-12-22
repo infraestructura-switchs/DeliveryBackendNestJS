@@ -8,7 +8,7 @@ export type RateInput = {
 };
 // Validate the exact decimal digits without converting monetary values to floats.
 function decimal(value: unknown, integerDigits: number, scale: number): string {
-  const invalid = () => new BadRequestException('Importe fuera de rango o precisión');
+  const invalid = () => new BadRequestException('Importe fuera de rango o precisiÃ³n');
   if (typeof value !== 'string' || value.length > 80) throw invalid();
   const match = /^(\d*)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(value);
   if (!match || !(match[1] || match[2])) throw invalid();
