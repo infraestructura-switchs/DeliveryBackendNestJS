@@ -1,4 +1,5 @@
 import { isIsolatedManualLab } from '../config/isolated-manual-lab.js';
+import { logTransaction } from '../observability/request-observability.js';
 import { retryRolledBackOrderDeadlock } from './order-deadlock-retry.js';
 import { BadRequestException, HttpException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { ReadDatabase } from '../database/read-database.js';
@@ -60,7 +61,8 @@ export class OrdersService {
     });
     const input:CreateOrderInput={clientId:positiveId(b.clientId),addressId:positiveId(b.addressId),paymentId:positiveId(b.paymentId),
       ...(b.areaId?{areaId:positiveId(b.areaId)}:{}),date:b.date,time:b.time,timing:b.timing as CreateOrderInput['timing'],tax:b.tax,delivery:b.delivery,lines};
-    try{return await retryRolledBackOrderDeadlock(() => this.writer.transaction(async c=>createOrderTransaction(c,input,await resolvePhpActor(c,actorId))));}
+    try{return await retryRolledBackOrderDeadlock(() => this.writer.transaction(async c=>createOrderTransaction(c,input,await resolvePhpActor(c,actorId))),
+      error => logTransaction('retry_deadlock', error));}
     catch(e){return this.fail(e);}
   }
   list(){return this.db.select<Row>(Q.orderList);}

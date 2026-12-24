@@ -1,6 +1,7 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { readFileSync } from 'node:fs';
 import { createPool, Pool, PoolConnection } from 'mariadb';
+import { logTransaction } from '../observability/request-observability.js';
 import { AppConfig } from '../config/app-config.js';
 
 const SQL = {
@@ -11,7 +12,7 @@ const SQL = {
 } as const;
 
 export class TransactionOutcomeUnknown extends ServiceUnavailableException {
-  constructor(){super('Resultado de transacci�n pendiente de comprobar');}
+  constructor(){super('Resultado de transacción pendiente de comprobar');}
 }
 
 @Injectable()
@@ -25,23 +26,53 @@ export class RateWriteDatabase {
       if (!password) throw new Error('Credencial de escritura vacía');
       const db = config.settings.db;
       this.pool = createPool({ host: db.host, port: db.port, database: db.database,
-        user, password, connectionLimit: 3, multipleStatements: false });
+        user, password, connectionLimit: 3, multipleStatements: false,
+        logger: { warning: () => undefined, logParam: false } });
     }
   }
   async transaction<T>(operation: (connection: PoolConnection) => Promise<T>): Promise<T> {
-    if (!this.pool) throw new ServiceUnavailableException('Escritura local no configurada');
-    const connection = await this.pool.getConnection();
+    if (!this.pool) {
+      logTransaction('acquire_failed');
+      throw new ServiceUnavailableException('Escritura local no configurada');
+    }
+    let connection: PoolConnection;
     try {
-      await connection.beginTransaction();
-      let result:T;
-      try { result=await operation(connection); }
-      catch(error){
-        try {await connection.rollback();}catch{throw new TransactionOutcomeUnknown();}
+      connection = await this.pool.getConnection();
+    } catch (error) {
+      logTransaction('acquire_failed', error);
+      throw error;
+    }
+    try {
+      try {
+        await connection.beginTransaction();
+      } catch (error) {
+        logTransaction('begin_failed', error);
         throw error;
       }
-      try {await connection.commit();}catch{throw new TransactionOutcomeUnknown();}
+      let result: T;
+      try {
+        result = await operation(connection);
+      } catch (error) {
+        try {
+          await connection.rollback();
+        } catch (rollbackError) {
+          logTransaction('rollback_failed', rollbackError);
+          throw new TransactionOutcomeUnknown();
+        }
+        logTransaction('rolled_back', error);
+        throw error;
+      }
+      try {
+        await connection.commit();
+      } catch (error) {
+        logTransaction('commit_uncertain', error);
+        throw new TransactionOutcomeUnknown();
+      }
+      logTransaction('committed');
       return result;
-    } finally { connection.release(); }
+    } finally {
+      connection.release();
+    }
   }
   async exists(c: PoolConnection, id: string) {
     const rows = await c.execute(SQL.lock, [id]) as unknown[];
